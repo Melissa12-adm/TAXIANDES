@@ -8,10 +8,10 @@ Asistente conversacional con **LangChain** y **Google Gemini** para los conducto
 
 | Integrante | Parte del proyecto |
 |---|---|
-| Melissa (completar apellido) | (completar) |
-| (completar) | (completar) |
-| (completar) | (completar) |
-| (completar) | (completar) |
+| Johan Ivan Torres Mendoza | Agente 1 |
+| Yair Alejandro ochoa Arreaga | Agente 2 y Agente 3 |
+| Melissa Denisse Montenegro Borja | Orquestador y Agente 4 |
+| Joel Abraham Morales Pincay | NO TRABAJO |
 
 ## 🤖 Agentes
 
