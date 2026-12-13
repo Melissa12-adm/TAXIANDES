@@ -19,9 +19,9 @@ Asistente conversacional con **LangChain** y **Google Gemini** para los conducto
 |---|---|---|---|
 | 1. Normativa | Responde sobre tarifas y reglamento, y calcula el cobro | RAG con Chroma y `calcular_cobro` | Listo |
 | 2. Lugares | Ubica paradas, recogidas y destinos | Chroma (un chunk por lugar, coordenadas en la metadata) | Listo |
-| 3. Rutas | Ordena las carreras con menos km en vacío | `@tool`, grafo de calles y Dijkstra | Pendiente de integrar |
+| 3. Rutas | Ordena las carreras con menos km en vacío | `@tool`, grafo de calles y Dijkstra | Listo |
 | 4. Multimodal | Lee la agenda manuscrita | Gemini visión | Listo |
-| 5. Acción | Registra las carreras en `registro_carreras.txt` | `@tool` con validación | Pendiente de integrar |
+| 5. Acción | Registra las carreras en `registro_carreras.txt` | `@tool` con validación | Listo |
 | Orquestador | Conversa con el conductor y coordina los agentes | `create_agent` e `InMemorySaver` | Listo (con los agentes disponibles) |
 
 **Modelos:** `gemini-3.1-flash-lite` (LLM y visión) y `gemini-embedding-2-preview` (embeddings).
