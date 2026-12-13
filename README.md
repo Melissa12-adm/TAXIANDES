@@ -76,4 +76,4 @@ Asistente conversacional con **LangChain** y **Google Gemini** para los conducto
 
 https://drive.google.com/drive/folders/12uBIWmlN50VYChDmVw9i3MTH4A8aMl2d?usp=sharing
 
-> El tarifario y el reglamento son documentos ficticios con fines académicos.
+
