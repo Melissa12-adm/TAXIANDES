@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_51168228bc6beb31d92088f9a05047c6 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+    <div style="position: fixed; bottom: 24px; left: 24px; z-index: 9999;
+                background: white; padding: 12px 14px; border-radius: 8px;
+                border: 1px solid #ccc; box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+                font-family: 'Segoe UI', sans-serif; font-size: 12px; line-height: 1.6;">
+      <b style="font-size: 13px;">TaxiAndes — Ruta Óptima</b><br>
+      <span style="display:inline-block;width:22px;border-top:4px solid #1F618D;vertical-align:middle;"></span>
+      Con pasajero (10.99 km)<br>
+      <span style="display:inline-block;width:22px;border-top:4px dashed #E74C3C;vertical-align:middle;"></span>
+      En vacío (15.73 km)<br>
+      <span style="color:#1E8449;font-weight:600;">Ahorro vs agenda: 1.64 km (USD 0.30)</span>
+    </div>
+    
+    
+            <div class="folium-map" id="map_51168228bc6beb31d92088f9a05047c6" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_51168228bc6beb31d92088f9a05047c6 = L.map(
+                "map_51168228bc6beb31d92088f9a05047c6",
+                {
+                    center: [-0.2981, -78.5542],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_e0901fc0c0527b55ea9007a95d2a7534 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_e0901fc0c0527b55ea9007a95d2a7534.addTo(map_51168228bc6beb31d92088f9a05047c6);
+        
+    
+            var feature_group_377571dd46a71078c7c14c8d13ec1c23 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_de16623affe2c908b7411332316f6e66 = L.polyline(
+                [[-0.2971592, -78.5548992], [-0.2976529, -78.5530417], [-0.2985795, -78.5529529], [-0.2986038, -78.5528571], [-0.2968991, -78.5527311], [-0.2967836, -78.5526498], [-0.295706, -78.5520457], [-0.2949385, -78.5517467], [-0.2946496, -78.5516523], [-0.2924586, -78.5509855], [-0.2917224, -78.5507573], [-0.2897359, -78.550147], [-0.2896787, -78.5500887], [-0.2895361, -78.5500707], [-0.2894635, -78.5501156], [-0.2864585, -78.5498389], [-0.2851185, -78.5497349], [-0.2809804, -78.5487419], [-0.2808471, -78.5486889], [-0.2804924, -78.5485314], [-0.280186, -78.5484075], [-0.2801666, -78.5484807], [-0.2799784, -78.5488619], [-0.2786261, -78.5482362], [-0.2779609, -78.5478996], [-0.2778954, -78.5478569], [-0.277618, -78.5476399], [-0.277312, -78.54734], [-0.2769229, -78.5470681], [-0.2749135, -78.5472632], [-0.273931, -78.5473753], [-0.2729842, -78.5471164], [-0.2720118, -78.546476], [-0.2710315, -78.5458436], [-0.2701988, -78.5453187], [-0.2700156, -78.5449237], [-0.270261, -78.544701], [-0.2702033, -78.5446357], [-0.2694522, -78.543802], [-0.2692532, -78.5435768], [-0.2689354, -78.5432286], [-0.2684818, -78.5427147], [-0.2679501, -78.5431693], [-0.2674379, -78.5425972], [-0.2668042, -78.5418967], [-0.2666861, -78.541766], [-0.2661044, -78.5411228], [-0.2653634, -78.5402891], [-0.2653399, -78.5402667], [-0.2651589, -78.5400586], [-0.2648611, -78.5397234], [-0.264404, -78.5392088], [-0.264055, -78.5395226], [-0.2627952, -78.5380509], [-0.2627388, -78.5379832], [-0.2615553, -78.5364544], [-0.2604321, -78.5351168], [-0.2595352, -78.5345221], [-0.2587758, -78.5339715], [-0.2573049, -78.5329594], [-0.2550025, -78.5316548], [-0.2544903, -78.5309689], [-0.2545045, -78.5308778], [-0.2543561, -78.530617], [-0.2541827, -78.5305754], [-0.2539323, -78.5307402], [-0.2539048, -78.530821], [-0.2519258, -78.5309423], [-0.2511337, -78.5309072], [-0.2497196, -78.5307528], [-0.2496638, -78.5307177], [-0.2496034, -78.5307], [-0.2491811, -78.5295443], [-0.2490804, -78.5295725], [-0.2482919, -78.5295547], [-0.2478836, -78.5295397], [-0.2475573, -78.5295277], [-0.2468456, -78.5294995], [-0.2461101, -78.5294819], [-0.2454739, -78.5288643], [-0.245071, -78.5284819], [-0.2446782, -78.5281553], [-0.2442769, -78.5278215], [-0.2436041, -78.5272569], [-0.242898, -78.5266713], [-0.2422775, -78.526199], [-0.2416531, -78.5257138], [-0.241329, -78.5253858], [-0.2409962, -78.5250095], [-0.2408539, -78.5248441], [-0.240806, -78.524795], [-0.2405519, -78.5245905], [-0.2402335, -78.5243298], [-0.2390706, -78.5234217], [-0.2389956, -78.523373], [-0.2383944, -78.5230058], [-0.2371017, -78.5220788], [-0.2364113, -78.5215239], [-0.2362334, -78.5213085], [-0.2361468, -78.5210902], [-0.2360009, -78.5206525], [-0.235951, -78.5204994], [-0.2348388, -78.5193434], [-0.2284447, -78.5144343], [-0.2280477, -78.5145081], [-0.2256732, -78.5157295], [-0.2251408, -78.5160846], [-0.2245345, -78.5154367], [-0.2243611, -78.5152625], [-0.2232348, -78.5141059], [-0.2225459, -78.5135509], [-0.2200406, -78.511475], [-0.2195345, -78.5122341]],
+                {"bubblingMouseEvents": true, "color": "#E74C3C", "dashArray": "8, 8", "dashOffset": null, "fill": false, "fillColor": "#E74C3C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(feature_group_377571dd46a71078c7c14c8d13ec1c23);
+        
+    
+            poly_line_de16623affe2c908b7411332316f6e66.bindTooltip(
+                `<div>
+                     Vacío #1 hacia Pedro (URGENTE) (Plaza Grande): 11.33 km (26 min)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_84b4f93d0fe457b7a8c278f059c48f74 = L.polyline(
+                [[-0.2022663, -78.501602], [-0.2024507, -78.5013887], [-0.202574, -78.5012871], [-0.2037178, -78.5007607], [-0.2038019, -78.5007162], [-0.2043577, -78.5004651], [-0.2047729, -78.5002846], [-0.205305, -78.5000145], [-0.2055783, -78.4999388], [-0.2063037, -78.4996096], [-0.2065005, -78.4995088], [-0.2070909, -78.4996949], [-0.2076863, -78.4999021], [-0.2077214, -78.499914], [-0.2079113, -78.4999804], [-0.2090469, -78.5004023], [-0.2090792, -78.500414], [-0.2098218, -78.5006961], [-0.2098584, -78.5005883], [-0.2090846, -78.5002854]],
+                {"bubblingMouseEvents": true, "color": "#E74C3C", "dashArray": "8, 8", "dashOffset": null, "fill": false, "fillColor": "#E74C3C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(feature_group_377571dd46a71078c7c14c8d13ec1c23);
+        
+    
+            poly_line_84b4f93d0fe457b7a8c278f059c48f74.bindTooltip(
+                `<div>
+                     Vacío #2 hacia Jorge (Parque El Ejido): 1.03 km (3 min)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_f0855253b7ab821cc60dee06dd0b5674 = L.polyline(
+                [[-0.1759022, -78.4789065], [-0.1744868, -78.47855], [-0.1745938, -78.4779503], [-0.1747025, -78.4773459], [-0.1761346, -78.4777172], [-0.1766328, -78.4778528], [-0.1771674, -78.4779969], [-0.1774097, -78.4780515], [-0.177696, -78.478112], [-0.1781909, -78.4782045], [-0.1788943, -78.4783308], [-0.1803003, -78.4785534], [-0.1807748, -78.4786214], [-0.1812696, -78.478687], [-0.1820074, -78.4787835], [-0.1821402, -78.4788025], [-0.1823875, -78.478832], [-0.184064, -78.4790662], [-0.1858723, -78.4793804], [-0.1864746, -78.4795166], [-0.1868714, -78.479608], [-0.1870583, -78.4796752], [-0.1873277, -78.4797763], [-0.1874725, -78.4798438], [-0.1899021, -78.4811634], [-0.1902654, -78.481534], [-0.1906829, -78.4818396], [-0.1909851, -78.4819353], [-0.19133, -78.4820811], [-0.1919092, -78.482322], [-0.1921502, -78.4824282], [-0.1929785, -78.4827732], [-0.1936515, -78.4830594], [-0.1949287, -78.4836907], [-0.1955462, -78.4841272], [-0.1956686, -78.4842158], [-0.196173, -78.4845979], [-0.1963018, -78.4846977], [-0.1978447, -78.4861675], [-0.1979254, -78.4870381], [-0.1978634, -78.4872689], [-0.1979291, -78.4874623], [-0.1987459, -78.4877953]],
+                {"bubblingMouseEvents": true, "color": "#E74C3C", "dashArray": "8, 8", "dashOffset": null, "fill": false, "fillColor": "#E74C3C", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(feature_group_377571dd46a71078c7c14c8d13ec1c23);
+        
+    
+            poly_line_f0855253b7ab821cc60dee06dd0b5674.bindTooltip(
+                `<div>
+                     Vacío #3 hacia Sra. Carmen (La Mariscal): 3.37 km (9 min)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_377571dd46a71078c7c14c8d13ec1c23.addTo(map_51168228bc6beb31d92088f9a05047c6);
+        
+    
+            var feature_group_54166d48bb66077b9e5896e749ef6a06 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_f513b7390bea6324e138a7e12b017d86 = L.polyline(
+                [[-0.2195345, -78.5122341], [-0.2200406, -78.511475], [-0.2193811, -78.5109324], [-0.2186985, -78.5104103], [-0.2180906, -78.5099232], [-0.2174321, -78.5093242], [-0.2167964, -78.5087478], [-0.2173109, -78.5081171], [-0.216671, -78.5075649], [-0.2153404, -78.5064293], [-0.2149469, -78.5060876], [-0.214668, -78.5058294], [-0.2144644, -78.5056694], [-0.214078, -78.5053196], [-0.2133818, -78.504801], [-0.2126049, -78.5045232], [-0.2112594, -78.5042103], [-0.2105257, -78.5040344], [-0.2097018, -78.5037848], [-0.2088797, -78.5035443], [-0.2081125, -78.5032925], [-0.2075759, -78.5031246], [-0.2068864, -78.5029444], [-0.2060599, -78.5027005], [-0.2056052, -78.5025773], [-0.2054789, -78.5025459], [-0.205361, -78.5025065], [-0.2046899, -78.5022992], [-0.2038095, -78.5020304], [-0.203472, -78.5019185], [-0.2033057, -78.5018633], [-0.2032165, -78.5018346], [-0.2022663, -78.501602]],
+                {"bubblingMouseEvents": true, "color": "#1F618D", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1F618D", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.92, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(feature_group_54166d48bb66077b9e5896e749ef6a06);
+        
+    
+            poly_line_f513b7390bea6324e138a7e12b017d86.bindTooltip(
+                `<div>
+                     Carrera #1 - Pedro (URGENTE): Plaza Grande -> Hospital Carlos Andrade Marín | 2.53 km (10:26 - 10:33)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_5e332ee1893cc42a69f4738590dbc2b9 = L.polyline(
+                [[-0.2090846, -78.5002854], [-0.2077682, -78.4997723], [-0.2069605, -78.4994721], [-0.2068535, -78.4994353], [-0.2062048, -78.4993009], [-0.2058183, -78.4992044], [-0.2045988, -78.4987421], [-0.2033249, -78.4981867], [-0.2028602, -78.4979883], [-0.2023401, -78.4977556], [-0.2007232, -78.4970154], [-0.1989617, -78.4962586], [-0.198324, -78.4959909], [-0.1981955, -78.4959331], [-0.198116, -78.4959092], [-0.1979454, -78.495832], [-0.1969855, -78.4954367], [-0.1964734, -78.4951939], [-0.1963068, -78.4951064], [-0.1960886, -78.4950062], [-0.195907, -78.494867], [-0.1957852, -78.4947833], [-0.1956655, -78.4947403], [-0.1954404, -78.4946846], [-0.1952048, -78.4942795], [-0.1947206, -78.4933595], [-0.194181, -78.492287], [-0.1937894, -78.4915082], [-0.1934392, -78.4908295], [-0.1931185, -78.4901617], [-0.1924408, -78.488809], [-0.1922912, -78.4885203], [-0.1922246, -78.4883916], [-0.1921404, -78.4882104], [-0.1918286, -78.4875678], [-0.1916035, -78.4871069], [-0.1913855, -78.4867065], [-0.1911186, -78.4861948], [-0.1910764, -78.4861143], [-0.1910568, -78.486077], [-0.1907395, -78.4855509], [-0.1903689, -78.4849305], [-0.1900176, -78.4843859], [-0.1896625, -78.4838202], [-0.1893168, -78.4832795], [-0.1889636, -78.4827256], [-0.1888911, -78.4826096], [-0.1887932, -78.4826719], [-0.1876156, -78.4828748], [-0.1868751, -78.4827151], [-0.1857598, -78.482504], [-0.185662, -78.4824903], [-0.1835096, -78.4821031], [-0.1815454, -78.4817907], [-0.1814514, -78.4817742], [-0.1796516, -78.4814563], [-0.179452, -78.4814184], [-0.1771766, -78.4810051], [-0.1768358, -78.4809463], [-0.1766164, -78.4809056], [-0.1762255, -78.4808372], [-0.1755545, -78.4807198], [-0.1747247, -78.4805746], [-0.1748382, -78.4799561], [-0.1744868, -78.47855], [-0.1759022, -78.4789065]],
+                {"bubblingMouseEvents": true, "color": "#1F618D", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1F618D", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.92, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(feature_group_54166d48bb66077b9e5896e749ef6a06);
+        
+    
+            poly_line_5e332ee1893cc42a69f4738590dbc2b9.bindTooltip(
+                `<div>
+                     Carrera #2 - Jorge: Parque El Ejido -> Quicentro Shopping | 5.22 km (11:00 - 11:14)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_8def8b460f85fb31ae88003b6fb17028 = L.polyline(
+                [[-0.1987459, -78.4877953], [-0.1995353, -78.4881155], [-0.2003089, -78.4884457], [-0.2010793, -78.4887734], [-0.2011665, -78.4888119], [-0.2018278, -78.4893041], [-0.2020713, -78.4896772], [-0.2022919, -78.4900526], [-0.2025957, -78.4905505], [-0.2028979, -78.4910542], [-0.2031553, -78.4914702], [-0.2034266, -78.4918829], [-0.2041822, -78.4924875], [-0.2044311, -78.4926787], [-0.2051343, -78.4932486], [-0.2058093, -78.4938208], [-0.2064966, -78.4943669], [-0.2071664, -78.4948956], [-0.2077757, -78.495389], [-0.2081721, -78.4949937], [-0.20852, -78.4954253], [-0.208628, -78.4955669], [-0.2087071, -78.495671], [-0.2089648, -78.4959938], [-0.2107717, -78.497968], [-0.2108812, -78.4986538], [-0.2108957, -78.499701], [-0.2116935, -78.5014941], [-0.212563, -78.5021071], [-0.2134659, -78.5027], [-0.2140842, -78.5030291], [-0.2136609, -78.5041003], [-0.2136022, -78.5042373], [-0.2135111, -78.5044716], [-0.2133818, -78.504801], [-0.2128531, -78.5060628], [-0.2135852, -78.5062579], [-0.2148439, -78.5070488]],
+                {"bubblingMouseEvents": true, "color": "#1F618D", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1F618D", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.92, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(feature_group_54166d48bb66077b9e5896e749ef6a06);
+        
+    
+            poly_line_8def8b460f85fb31ae88003b6fb17028.bindTooltip(
+                `<div>
+                     Carrera #3 - Sra. Carmen: La Mariscal -> Basílica del Voto Nacional | 3.24 km (12:00 - 12:09)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_54166d48bb66077b9e5896e749ef6a06.addTo(map_51168228bc6beb31d92088f9a05047c6);
+        
+    
+            var feature_group_40edbcf06dd1a0845555621f3d585eb1 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_1beafff19cd05c9c449de6dcc0e6bbec = L.marker(
+                [-0.2981, -78.5542],
+                {
+}
+            ).addTo(feature_group_40edbcf06dd1a0845555621f3d585eb1);
+        
+    
+            var icon_4058f7c079933c9939bad3774a235899 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "play",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_59b59ae0ab5680571f316693cdb21723 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_c243853fbacbcb1b817aa7da2c4f85ed = $(`<div id="html_c243853fbacbcb1b817aa7da2c4f85ed" style="width: 100.0%; height: 100.0%;"><b>Inicio de turno (10:00)</b><br>Terminal Quitumbe</div>`)[0];
+                popup_59b59ae0ab5680571f316693cdb21723.setContent(html_c243853fbacbcb1b817aa7da2c4f85ed);
+            
+        
+
+        marker_1beafff19cd05c9c449de6dcc0e6bbec.bindPopup(popup_59b59ae0ab5680571f316693cdb21723)
+        ;
+
+        
+    
+    
+            marker_1beafff19cd05c9c449de6dcc0e6bbec.bindTooltip(
+                `<div>
+                     Salida 10:00: Terminal Quitumbe
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_1beafff19cd05c9c449de6dcc0e6bbec.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_1beafff19cd05c9c449de6dcc0e6bbec.setIcon(icon_4058f7c079933c9939bad3774a235899);
+            
+    
+            var circle_marker_3969aecedaec36c28f048306ef93fa6d = L.circleMarker(
+                [-0.219922, -78.512084],
+                {"bubblingMouseEvents": true, "color": "#1F618D", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498DB", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_40edbcf06dd1a0845555621f3d585eb1);
+        
+    
+        var popup_4a2f774606f65f0ef3c0eb3a9958e166 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_b2c1105326b7d13407d6df91290462f8 = $(`<div id="html_b2c1105326b7d13407d6df91290462f8" style="width: 100.0%; height: 100.0%;"><b>#1 Recogida — Pedro (URGENTE)</b><br>Lugar: Plaza Grande<br>Hora inicio: 10:26<br>Vacío previo: 11.33 km</div>`)[0];
+                popup_4a2f774606f65f0ef3c0eb3a9958e166.setContent(html_b2c1105326b7d13407d6df91290462f8);
+            
+        
+
+        circle_marker_3969aecedaec36c28f048306ef93fa6d.bindPopup(popup_4a2f774606f65f0ef3c0eb3a9958e166)
+        ;
+
+        
+    
+    
+            circle_marker_3969aecedaec36c28f048306ef93fa6d.bindTooltip(
+                `<div>
+                     #1 Recogida: Pedro (URGENTE) (10:26)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b3797f089a1d20bc25ba3bde50d1963a = L.circleMarker(
+                [-0.2022, -78.5025],
+                {"bubblingMouseEvents": true, "color": "#6C3483", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#A569BD", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_40edbcf06dd1a0845555621f3d585eb1);
+        
+    
+        var popup_94185fcdcd5143091cab0dbc362cc2e5 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_f87f32e14b91b424a1be4f6032a623e5 = $(`<div id="html_f87f32e14b91b424a1be4f6032a623e5" style="width: 100.0%; height: 100.0%;"><b>#1 Destino — Pedro (URGENTE)</b><br>Lugar: Hospital Carlos Andrade Marín<br>Llegada est.: 10:33<br>Distancia carrera: 2.53 km</div>`)[0];
+                popup_94185fcdcd5143091cab0dbc362cc2e5.setContent(html_f87f32e14b91b424a1be4f6032a623e5);
+            
+        
+
+        circle_marker_b3797f089a1d20bc25ba3bde50d1963a.bindPopup(popup_94185fcdcd5143091cab0dbc362cc2e5)
+        ;
+
+        
+    
+    
+            circle_marker_b3797f089a1d20bc25ba3bde50d1963a.bindTooltip(
+                `<div>
+                     #1 Destino: Pedro (URGENTE) (10:33)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cf6e13470b8a6ce590fb465764b988d5 = L.circleMarker(
+                [-0.209086, -78.498533],
+                {"bubblingMouseEvents": true, "color": "#1F618D", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498DB", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_40edbcf06dd1a0845555621f3d585eb1);
+        
+    
+        var popup_df5e9f346405c4b5c6b8e603fc214b25 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_5392d186dc9ff60007b1fbbc071fd153 = $(`<div id="html_5392d186dc9ff60007b1fbbc071fd153" style="width: 100.0%; height: 100.0%;"><b>#2 Recogida — Jorge</b><br>Lugar: Parque El Ejido<br>Hora inicio: 11:00<br>Vacío previo: 1.03 km</div>`)[0];
+                popup_df5e9f346405c4b5c6b8e603fc214b25.setContent(html_5392d186dc9ff60007b1fbbc071fd153);
+            
+        
+
+        circle_marker_cf6e13470b8a6ce590fb465764b988d5.bindPopup(popup_df5e9f346405c4b5c6b8e603fc214b25)
+        ;
+
+        
+    
+    
+            circle_marker_cf6e13470b8a6ce590fb465764b988d5.bindTooltip(
+                `<div>
+                     #2 Recogida: Jorge (11:00)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ded33db9eda5dd507a518ae964e0c26d = L.circleMarker(
+                [-0.1763, -78.4793],
+                {"bubblingMouseEvents": true, "color": "#6C3483", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#A569BD", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_40edbcf06dd1a0845555621f3d585eb1);
+        
+    
+        var popup_5fad34994f469854e89bd5b3db2db8e8 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_b6978fcd8d65aab69f88a37ff8f736f7 = $(`<div id="html_b6978fcd8d65aab69f88a37ff8f736f7" style="width: 100.0%; height: 100.0%;"><b>#2 Destino — Jorge</b><br>Lugar: Quicentro Shopping<br>Llegada est.: 11:14<br>Distancia carrera: 5.22 km</div>`)[0];
+                popup_5fad34994f469854e89bd5b3db2db8e8.setContent(html_b6978fcd8d65aab69f88a37ff8f736f7);
+            
+        
+
+        circle_marker_ded33db9eda5dd507a518ae964e0c26d.bindPopup(popup_5fad34994f469854e89bd5b3db2db8e8)
+        ;
+
+        
+    
+    
+            circle_marker_ded33db9eda5dd507a518ae964e0c26d.bindTooltip(
+                `<div>
+                     #2 Destino: Jorge (11:14)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_01e6d869e357ed230c173c185d48134e = L.circleMarker(
+                [-0.198969, -78.487575],
+                {"bubblingMouseEvents": true, "color": "#1F618D", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3498DB", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_40edbcf06dd1a0845555621f3d585eb1);
+        
+    
+        var popup_e2c21526e43d27170045f5608a39c7c2 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_262f98a57bbb568548ecd89ea5cfbb0a = $(`<div id="html_262f98a57bbb568548ecd89ea5cfbb0a" style="width: 100.0%; height: 100.0%;"><b>#3 Recogida — Sra. Carmen</b><br>Lugar: La Mariscal<br>Hora inicio: 12:00<br>Vacío previo: 3.37 km</div>`)[0];
+                popup_e2c21526e43d27170045f5608a39c7c2.setContent(html_262f98a57bbb568548ecd89ea5cfbb0a);
+            
+        
+
+        circle_marker_01e6d869e357ed230c173c185d48134e.bindPopup(popup_e2c21526e43d27170045f5608a39c7c2)
+        ;
+
+        
+    
+    
+            circle_marker_01e6d869e357ed230c173c185d48134e.bindTooltip(
+                `<div>
+                     #3 Recogida: Sra. Carmen (12:00)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_32dfd3b7bcb0f9da30433b17a58ffeb3 = L.circleMarker(
+                [-0.2148, -78.507397],
+                {"bubblingMouseEvents": true, "color": "#6C3483", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#A569BD", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_40edbcf06dd1a0845555621f3d585eb1);
+        
+    
+        var popup_101763e7cd7c29e7f78244391ed27f51 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_6760f8a39118f48654f610df3e7de93b = $(`<div id="html_6760f8a39118f48654f610df3e7de93b" style="width: 100.0%; height: 100.0%;"><b>#3 Destino — Sra. Carmen</b><br>Lugar: Basílica del Voto Nacional<br>Llegada est.: 12:09<br>Distancia carrera: 3.24 km</div>`)[0];
+                popup_101763e7cd7c29e7f78244391ed27f51.setContent(html_6760f8a39118f48654f610df3e7de93b);
+            
+        
+
+        circle_marker_32dfd3b7bcb0f9da30433b17a58ffeb3.bindPopup(popup_101763e7cd7c29e7f78244391ed27f51)
+        ;
+
+        
+    
+    
+            circle_marker_32dfd3b7bcb0f9da30433b17a58ffeb3.bindTooltip(
+                `<div>
+                     #3 Destino: Sra. Carmen (12:09)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_40edbcf06dd1a0845555621f3d585eb1.addTo(map_51168228bc6beb31d92088f9a05047c6);
+        
+    
+            var layer_control_e4f9bec0fa011e071729f64af8398401_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_e0901fc0c0527b55ea9007a95d2a7534,
+                },
+                overlays :  {
+                    "Tramos en vac\u00edo (sin pasajero)" : feature_group_377571dd46a71078c7c14c8d13ec1c23,
+                    "Tramos con pasajero" : feature_group_54166d48bb66077b9e5896e749ef6a06,
+                    "Paradas, recogidas y destinos" : feature_group_40edbcf06dd1a0845555621f3d585eb1,
+                },
+            };
+            let layer_control_e4f9bec0fa011e071729f64af8398401 = L.control.layers(
+                layer_control_e4f9bec0fa011e071729f64af8398401_layers.base_layers,
+                layer_control_e4f9bec0fa011e071729f64af8398401_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_51168228bc6beb31d92088f9a05047c6);
+
+        
+    
+            map_51168228bc6beb31d92088f9a05047c6.fitBounds(
+                [[-0.2981, -78.5542], [-0.2971592, -78.5548992], [-0.2976529, -78.5530417], [-0.2985795, -78.5529529], [-0.2986038, -78.5528571], [-0.2968991, -78.5527311], [-0.2967836, -78.5526498], [-0.295706, -78.5520457], [-0.2949385, -78.5517467], [-0.2946496, -78.5516523], [-0.2924586, -78.5509855], [-0.2917224, -78.5507573], [-0.2897359, -78.550147], [-0.2896787, -78.5500887], [-0.2895361, -78.5500707], [-0.2894635, -78.5501156], [-0.2864585, -78.5498389], [-0.2851185, -78.5497349], [-0.2809804, -78.5487419], [-0.2808471, -78.5486889], [-0.2804924, -78.5485314], [-0.280186, -78.5484075], [-0.2801666, -78.5484807], [-0.2799784, -78.5488619], [-0.2786261, -78.5482362], [-0.2779609, -78.5478996], [-0.2778954, -78.5478569], [-0.277618, -78.5476399], [-0.277312, -78.54734], [-0.2769229, -78.5470681], [-0.2749135, -78.5472632], [-0.273931, -78.5473753], [-0.2729842, -78.5471164], [-0.2720118, -78.546476], [-0.2710315, -78.5458436], [-0.2701988, -78.5453187], [-0.2700156, -78.5449237], [-0.270261, -78.544701], [-0.2702033, -78.5446357], [-0.2694522, -78.543802], [-0.2692532, -78.5435768], [-0.2689354, -78.5432286], [-0.2684818, -78.5427147], [-0.2679501, -78.5431693], [-0.2674379, -78.5425972], [-0.2668042, -78.5418967], [-0.2666861, -78.541766], [-0.2661044, -78.5411228], [-0.2653634, -78.5402891], [-0.2653399, -78.5402667], [-0.2651589, -78.5400586], [-0.2648611, -78.5397234], [-0.264404, -78.5392088], [-0.264055, -78.5395226], [-0.2627952, -78.5380509], [-0.2627388, -78.5379832], [-0.2615553, -78.5364544], [-0.2604321, -78.5351168], [-0.2595352, -78.5345221], [-0.2587758, -78.5339715], [-0.2573049, -78.5329594], [-0.2550025, -78.5316548], [-0.2544903, -78.5309689], [-0.2545045, -78.5308778], [-0.2543561, -78.530617], [-0.2541827, -78.5305754], [-0.2539323, -78.5307402], [-0.2539048, -78.530821], [-0.2519258, -78.5309423], [-0.2511337, -78.5309072], [-0.2497196, -78.5307528], [-0.2496638, -78.5307177], [-0.2496034, -78.5307], [-0.2491811, -78.5295443], [-0.2490804, -78.5295725], [-0.2482919, -78.5295547], [-0.2478836, -78.5295397], [-0.2475573, -78.5295277], [-0.2468456, -78.5294995], [-0.2461101, -78.5294819], [-0.2454739, -78.5288643], [-0.245071, -78.5284819], [-0.2446782, -78.5281553], [-0.2442769, -78.5278215], [-0.2436041, -78.5272569], [-0.242898, -78.5266713], [-0.2422775, -78.526199], [-0.2416531, -78.5257138], [-0.241329, -78.5253858], [-0.2409962, -78.5250095], [-0.2408539, -78.5248441], [-0.240806, -78.524795], [-0.2405519, -78.5245905], [-0.2402335, -78.5243298], [-0.2390706, -78.5234217], [-0.2389956, -78.523373], [-0.2383944, -78.5230058], [-0.2371017, -78.5220788], [-0.2364113, -78.5215239], [-0.2362334, -78.5213085], [-0.2361468, -78.5210902], [-0.2360009, -78.5206525], [-0.235951, -78.5204994], [-0.2348388, -78.5193434], [-0.2284447, -78.5144343], [-0.2280477, -78.5145081], [-0.2256732, -78.5157295], [-0.2251408, -78.5160846], [-0.2245345, -78.5154367], [-0.2243611, -78.5152625], [-0.2232348, -78.5141059], [-0.2225459, -78.5135509], [-0.2200406, -78.511475], [-0.2195345, -78.5122341], [-0.2195345, -78.5122341], [-0.2200406, -78.511475], [-0.2193811, -78.5109324], [-0.2186985, -78.5104103], [-0.2180906, -78.5099232], [-0.2174321, -78.5093242], [-0.2167964, -78.5087478], [-0.2173109, -78.5081171], [-0.216671, -78.5075649], [-0.2153404, -78.5064293], [-0.2149469, -78.5060876], [-0.214668, -78.5058294], [-0.2144644, -78.5056694], [-0.214078, -78.5053196], [-0.2133818, -78.504801], [-0.2126049, -78.5045232], [-0.2112594, -78.5042103], [-0.2105257, -78.5040344], [-0.2097018, -78.5037848], [-0.2088797, -78.5035443], [-0.2081125, -78.5032925], [-0.2075759, -78.5031246], [-0.2068864, -78.5029444], [-0.2060599, -78.5027005], [-0.2056052, -78.5025773], [-0.2054789, -78.5025459], [-0.205361, -78.5025065], [-0.2046899, -78.5022992], [-0.2038095, -78.5020304], [-0.203472, -78.5019185], [-0.2033057, -78.5018633], [-0.2032165, -78.5018346], [-0.2022663, -78.501602], [-0.219922, -78.512084], [-0.2022, -78.5025], [-0.2022663, -78.501602], [-0.2024507, -78.5013887], [-0.202574, -78.5012871], [-0.2037178, -78.5007607], [-0.2038019, -78.5007162], [-0.2043577, -78.5004651], [-0.2047729, -78.5002846], [-0.205305, -78.5000145], [-0.2055783, -78.4999388], [-0.2063037, -78.4996096], [-0.2065005, -78.4995088], [-0.2070909, -78.4996949], [-0.2076863, -78.4999021], [-0.2077214, -78.499914], [-0.2079113, -78.4999804], [-0.2090469, -78.5004023], [-0.2090792, -78.500414], [-0.2098218, -78.5006961], [-0.2098584, -78.5005883], [-0.2090846, -78.5002854], [-0.2090846, -78.5002854], [-0.2077682, -78.4997723], [-0.2069605, -78.4994721], [-0.2068535, -78.4994353], [-0.2062048, -78.4993009], [-0.2058183, -78.4992044], [-0.2045988, -78.4987421], [-0.2033249, -78.4981867], [-0.2028602, -78.4979883], [-0.2023401, -78.4977556], [-0.2007232, -78.4970154], [-0.1989617, -78.4962586], [-0.198324, -78.4959909], [-0.1981955, -78.4959331], [-0.198116, -78.4959092], [-0.1979454, -78.495832], [-0.1969855, -78.4954367], [-0.1964734, -78.4951939], [-0.1963068, -78.4951064], [-0.1960886, -78.4950062], [-0.195907, -78.494867], [-0.1957852, -78.4947833], [-0.1956655, -78.4947403], [-0.1954404, -78.4946846], [-0.1952048, -78.4942795], [-0.1947206, -78.4933595], [-0.194181, -78.492287], [-0.1937894, -78.4915082], [-0.1934392, -78.4908295], [-0.1931185, -78.4901617], [-0.1924408, -78.488809], [-0.1922912, -78.4885203], [-0.1922246, -78.4883916], [-0.1921404, -78.4882104], [-0.1918286, -78.4875678], [-0.1916035, -78.4871069], [-0.1913855, -78.4867065], [-0.1911186, -78.4861948], [-0.1910764, -78.4861143], [-0.1910568, -78.486077], [-0.1907395, -78.4855509], [-0.1903689, -78.4849305], [-0.1900176, -78.4843859], [-0.1896625, -78.4838202], [-0.1893168, -78.4832795], [-0.1889636, -78.4827256], [-0.1888911, -78.4826096], [-0.1887932, -78.4826719], [-0.1876156, -78.4828748], [-0.1868751, -78.4827151], [-0.1857598, -78.482504], [-0.185662, -78.4824903], [-0.1835096, -78.4821031], [-0.1815454, -78.4817907], [-0.1814514, -78.4817742], [-0.1796516, -78.4814563], [-0.179452, -78.4814184], [-0.1771766, -78.4810051], [-0.1768358, -78.4809463], [-0.1766164, -78.4809056], [-0.1762255, -78.4808372], [-0.1755545, -78.4807198], [-0.1747247, -78.4805746], [-0.1748382, -78.4799561], [-0.1744868, -78.47855], [-0.1759022, -78.4789065], [-0.209086, -78.498533], [-0.1763, -78.4793], [-0.1759022, -78.4789065], [-0.1744868, -78.47855], [-0.1745938, -78.4779503], [-0.1747025, -78.4773459], [-0.1761346, -78.4777172], [-0.1766328, -78.4778528], [-0.1771674, -78.4779969], [-0.1774097, -78.4780515], [-0.177696, -78.478112], [-0.1781909, -78.4782045], [-0.1788943, -78.4783308], [-0.1803003, -78.4785534], [-0.1807748, -78.4786214], [-0.1812696, -78.478687], [-0.1820074, -78.4787835], [-0.1821402, -78.4788025], [-0.1823875, -78.478832], [-0.184064, -78.4790662], [-0.1858723, -78.4793804], [-0.1864746, -78.4795166], [-0.1868714, -78.479608], [-0.1870583, -78.4796752], [-0.1873277, -78.4797763], [-0.1874725, -78.4798438], [-0.1899021, -78.4811634], [-0.1902654, -78.481534], [-0.1906829, -78.4818396], [-0.1909851, -78.4819353], [-0.19133, -78.4820811], [-0.1919092, -78.482322], [-0.1921502, -78.4824282], [-0.1929785, -78.4827732], [-0.1936515, -78.4830594], [-0.1949287, -78.4836907], [-0.1955462, -78.4841272], [-0.1956686, -78.4842158], [-0.196173, -78.4845979], [-0.1963018, -78.4846977], [-0.1978447, -78.4861675], [-0.1979254, -78.4870381], [-0.1978634, -78.4872689], [-0.1979291, -78.4874623], [-0.1987459, -78.4877953], [-0.1987459, -78.4877953], [-0.1995353, -78.4881155], [-0.2003089, -78.4884457], [-0.2010793, -78.4887734], [-0.2011665, -78.4888119], [-0.2018278, -78.4893041], [-0.2020713, -78.4896772], [-0.2022919, -78.4900526], [-0.2025957, -78.4905505], [-0.2028979, -78.4910542], [-0.2031553, -78.4914702], [-0.2034266, -78.4918829], [-0.2041822, -78.4924875], [-0.2044311, -78.4926787], [-0.2051343, -78.4932486], [-0.2058093, -78.4938208], [-0.2064966, -78.4943669], [-0.2071664, -78.4948956], [-0.2077757, -78.495389], [-0.2081721, -78.4949937], [-0.20852, -78.4954253], [-0.208628, -78.4955669], [-0.2087071, -78.495671], [-0.2089648, -78.4959938], [-0.2107717, -78.497968], [-0.2108812, -78.4986538], [-0.2108957, -78.499701], [-0.2116935, -78.5014941], [-0.212563, -78.5021071], [-0.2134659, -78.5027], [-0.2140842, -78.5030291], [-0.2136609, -78.5041003], [-0.2136022, -78.5042373], [-0.2135111, -78.5044716], [-0.2133818, -78.504801], [-0.2128531, -78.5060628], [-0.2135852, -78.5062579], [-0.2148439, -78.5070488], [-0.198969, -78.487575], [-0.2148, -78.507397]],
+                {"padding": [25, 25]}
+            );
+        
+</script>
+</html>
