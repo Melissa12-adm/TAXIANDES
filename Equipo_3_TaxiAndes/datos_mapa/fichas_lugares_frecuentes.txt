@@ -1,0 +1,292 @@
+FICHAS DE LUGARES FRECUENTES — TERMINALES, AEROPUERTO, HOSPITALES, CENTROS COMERCIALES Y SECTORES DE QUITO
+Fuente: OpenStreetMap (ox.geocode / Nominatim) y Geoportal del Municipio de Quito (EstablecimientosSaludDMQ), recopilado en diciembre de 2026.
+Formato: una ficha por lugar, separadas por "---". Los campos LATITUD y LONGITUD
+deben ir a la METADATA del chunk, no al texto que se convierte en embedding.
+
+---
+ID: FRE-001
+Nombre: Terminal Terrestre Quitumbe
+Tipo: terminal terrestre
+Administración zonal: Quitumbe
+Parroquia: Quitumbe
+Dirección: Av. Cóndor Ñan y Av. Mariscal Sucre
+Referencia: Terminal Sur de Quito, buses interprovinciales hacia el sur del país
+Fuente coordenada: OpenStreetMap (ox.geocode("Terminal Terrestre Quitumbe, Quito, Ecuador"))
+LATITUD: -0.298100
+LONGITUD: -78.554200
+
+---
+ID: FRE-002
+Nombre: Terminal Terrestre Carcelén
+Tipo: terminal terrestre
+Administración zonal: La Delicia
+Parroquia: Carcelén
+Dirección: Av. Eloy Alfaro y Jaime Roldós Aguilera
+Referencia: Terminal Norte de Quito, buses interprovinciales hacia el norte del país
+Fuente coordenada: OpenStreetMap (ox.geocode("Terminal Terrestre Carcelén, Quito, Ecuador"))
+LATITUD: -0.094700
+LONGITUD: -78.477200
+
+---
+ID: FRE-003
+Nombre: Aeropuerto Internacional Mariscal Sucre
+Tipo: aeropuerto
+Administración zonal: Tumbaco
+Parroquia: Tababela
+Dirección: Ruta Viva y Conector Alpachaca, Tababela
+Referencia: Aeropuerto de Quito (Tababela), tarifa fija especial USD 26.00 desde/hacia el hipercentro
+Fuente coordenada: OpenStreetMap (ox.geocode("Aeropuerto Internacional Mariscal Sucre, Tababela, Quito, Ecuador"))
+LATITUD: -0.129200
+LONGITUD: -78.357500
+
+---
+ID: FRE-004
+Nombre: Terminal Interparroquial Río Coca
+Tipo: terminal transporte
+Administración zonal: Eugenio Espejo
+Parroquia: Jipijapa
+Dirección: Av. Río Coca y Av. 6 de Diciembre
+Referencia: Estación de transferencia Ecovía y buses hacia valles y norte
+Fuente coordenada: OpenStreetMap (ox.geocode("Estación Río Coca, Quito, Ecuador"))
+LATITUD: -0.161800
+LONGITUD: -78.476500
+
+---
+ID: FRE-005
+Nombre: Terminal Microregional La Ofelia
+Tipo: terminal transporte
+Administración zonal: La Delicia
+Parroquia: Cotocollao
+Dirección: Av. Diego de Vásquez de Cepeda y Av. de la Prensa
+Referencia: Estación norte del Corredor Central Norte y buses interparroquiales
+Fuente coordenada: OpenStreetMap (ox.geocode("Terminal La Ofelia, Quito, Ecuador"))
+LATITUD: -0.106600
+LONGITUD: -78.495600
+
+---
+ID: FRE-006
+Nombre: Hospital Carlos Andrade Marín
+Tipo: hospital
+Administración zonal: Manuela Sáenz
+Parroquia: San Juan
+Dirección: Av. 18 de Septiembre y Calle Ayacucho
+Referencia: Hospital de Especialidades del IESS (HCAM), sector Santa Clara
+Fuente coordenada: Geoportal del Municipio de Quito (EstablecimientosSaludDMQ) / OpenStreetMap
+LATITUD: -0.202200
+LONGITUD: -78.502500
+
+---
+ID: FRE-007
+Nombre: Hospital de Especialidades Eugenio Espejo
+Tipo: hospital
+Administración zonal: Manuela Sáenz
+Parroquia: Itchimbía
+Dirección: Av. Gran Colombia y Yaguachi
+Referencia: Hospital público de tercer nivel del MSP, sector El Dorado
+Fuente coordenada: Geoportal del Municipio de Quito (EstablecimientosSaludDMQ) / OpenStreetMap
+LATITUD: -0.213400
+LONGITUD: -78.499800
+
+---
+ID: FRE-008
+Nombre: Hospital Metropolitano de Quito
+Tipo: hospital
+Administración zonal: Eugenio Espejo
+Parroquia: Belisario Quevedo
+Dirección: Av. Mariana de Jesús Oe7-47 y Calle Nicolás Arteta
+Referencia: Hospital privado en el sector Mariana de Jesús
+Fuente coordenada: Geoportal del Municipio de Quito (EstablecimientosSaludDMQ) / OpenStreetMap
+LATITUD: -0.184600
+LONGITUD: -78.501600
+
+---
+ID: FRE-009
+Nombre: Hospital Vozandes Quito
+Tipo: hospital
+Administración zonal: Eugenio Espejo
+Parroquia: Rumipamba
+Dirección: Calle Villalengua Oe2-37 y Av. 10 de Agosto
+Referencia: Hospital privado sector Iñaquito / La Y
+Fuente coordenada: Geoportal del Municipio de Quito (EstablecimientosSaludDMQ) / OpenStreetMap
+LATITUD: -0.168900
+LONGITUD: -78.488400
+
+---
+ID: FRE-010
+Nombre: Hospital Gineco Obstétrico Isidro Ayora
+Tipo: hospital
+Administración zonal: Manuela Sáenz
+Parroquia: Itchimbía
+Dirección: Av. Colombia N14-66 y Sodiro
+Referencia: Maternidad Isidro Ayora, junto al Parque La Alameda
+Fuente coordenada: Geoportal del Municipio de Quito (EstablecimientosSaludDMQ) / OpenStreetMap
+LATITUD: -0.211600
+LONGITUD: -78.501100
+
+---
+ID: FRE-011
+Nombre: Hospital Pediátrico Baca Ortiz
+Tipo: hospital
+Administración zonal: Eugenio Espejo
+Parroquia: Mariscal Sucre
+Dirección: Av. 6 de Diciembre y Av. Cristóbal Colón
+Referencia: Hospital público infantil en el centro-norte de Quito
+Fuente coordenada: Geoportal del Municipio de Quito (EstablecimientosSaludDMQ) / OpenStreetMap
+LATITUD: -0.200700
+LONGITUD: -78.489700
+
+---
+ID: FRE-012
+Nombre: Hospital General del Sur de Quito
+Tipo: hospital
+Administración zonal: Eloy Alfaro
+Parroquia: San Bartolo
+Dirección: Calle Moraspungo y Pinllopata
+Referencia: Hospital del IESS en el sur de Quito, sector El Recreo
+Fuente coordenada: Geoportal del Municipio de Quito (EstablecimientosSaludDMQ) / OpenStreetMap
+LATITUD: -0.264300
+LONGITUD: -78.532200
+
+---
+ID: FRE-013
+Nombre: Hospital de los Valles
+Tipo: hospital
+Administración zonal: Tumbaco
+Parroquia: Cumbayá
+Dirección: Av. Interoceánica km 12.5 y Av. Florencia
+Referencia: Hospital privado en el Valle de Cumbayá
+Fuente coordenada: OpenStreetMap (ox.geocode("Hospital de los Valles, Cumbayá, Quito, Ecuador"))
+LATITUD: -0.203800
+LONGITUD: -78.436800
+
+---
+ID: FRE-014
+Nombre: Quicentro Shopping
+Tipo: centro comercial
+Administración zonal: Eugenio Espejo
+Parroquia: Iñaquito
+Dirección: Av. Naciones Unidas y Av. de los Shyris
+Referencia: Centro comercial junto al Parque La Carolina, sector norte
+Fuente coordenada: OpenStreetMap (ox.geocode("Quicentro Shopping, Quito, Ecuador"))
+LATITUD: -0.176300
+LONGITUD: -78.479300
+
+---
+ID: FRE-015
+Nombre: Quicentro Sur
+Tipo: centro comercial
+Administración zonal: Quitumbe
+Parroquia: Quitumbe
+Dirección: Av. Morán Valverde y Av. Quitumbe Ñan
+Referencia: Centro comercial principal del sur de Quito
+Fuente coordenada: OpenStreetMap (ox.geocode("Quicentro Sur, Quito, Ecuador"))
+LATITUD: -0.285600
+LONGITUD: -78.543500
+
+---
+ID: FRE-016
+Nombre: Centro Comercial Iñaquito (CCI)
+Tipo: centro comercial
+Administración zonal: Eugenio Espejo
+Parroquia: Iñaquito
+Dirección: Av. Amazonas N36-152 y Av. Naciones Unidas
+Referencia: CCI, frente al Parque La Carolina
+Fuente coordenada: OpenStreetMap (ox.geocode("Centro Comercial Iñaquito, Quito, Ecuador"))
+LATITUD: -0.175700
+LONGITUD: -78.485200
+
+---
+ID: FRE-017
+Nombre: Mall El Jardín
+Tipo: centro comercial
+Administración zonal: Eugenio Espejo
+Parroquia: Iñaquito
+Dirección: Av. Amazonas y Av. de la República
+Referencia: Centro comercial junto a la esquina suroeste del Parque La Carolina
+Fuente coordenada: OpenStreetMap (ox.geocode("Mall El Jardín, Quito, Ecuador"))
+LATITUD: -0.187300
+LONGITUD: -78.486700
+
+---
+ID: FRE-018
+Nombre: Condado Shopping
+Tipo: centro comercial
+Administración zonal: La Delicia
+Parroquia: El Condado
+Dirección: Av. Mariscal Sucre y Av. John F. Kennedy
+Referencia: Centro comercial en el norte de Quito, sector El Condado
+Fuente coordenada: OpenStreetMap (ox.geocode("Condado Shopping, Quito, Ecuador"))
+LATITUD: -0.104600
+LONGITUD: -78.501500
+
+---
+ID: FRE-019
+Nombre: Centro Comercial El Recreo
+Tipo: centro comercial
+Administración zonal: Eloy Alfaro
+Parroquia: Chimbacalle
+Dirección: Av. Pedro Vicente Maldonado S11-122
+Referencia: Centro comercial en el sur de Quito junto a la estación El Recreo del Trolebús
+Fuente coordenada: OpenStreetMap (ox.geocode("Centro Comercial El Recreo, Quito, Ecuador"))
+LATITUD: -0.252800
+LONGITUD: -78.522200
+
+---
+ID: FRE-020
+Nombre: Paseo San Francisco
+Tipo: centro comercial
+Administración zonal: Tumbaco
+Parroquia: Cumbayá
+Dirección: Av. Interoceánica y Calle Siena
+Referencia: Centro comercial en Cumbayá, junto a la USFQ
+Fuente coordenada: OpenStreetMap (ox.geocode("Paseo San Francisco, Cumbayá, Quito, Ecuador"))
+LATITUD: -0.197300
+LONGITUD: -78.436600
+
+---
+ID: FRE-021
+Nombre: Scala Shopping
+Tipo: centro comercial
+Administración zonal: Tumbaco
+Parroquia: Cumbayá
+Dirección: Av. Interoceánica y Pasaje el Valle
+Referencia: Centro comercial en el Valle de Cumbayá
+Fuente coordenada: OpenStreetMap (ox.geocode("Scala Shopping, Cumbayá, Quito, Ecuador"))
+LATITUD: -0.200700
+LONGITUD: -78.423900
+
+---
+ID: FRE-022
+Nombre: La Mariscal
+Tipo: sector de referencia
+Administración zonal: La Mariscal
+Parroquia: Mariscal Sucre
+Dirección: Plaza Foch, Calle Mariscal Foch y Reina Victoria
+Referencia: Zona turística, comercial y hotelera La Mariscal (Plaza El Quinde / Foch)
+Fuente coordenada: OpenStreetMap (ox.geocode("Plaza Foch, La Mariscal, Quito, Ecuador"))
+LATITUD: -0.203100
+LONGITUD: -78.491000
+
+---
+ID: FRE-023
+Nombre: Universidad Central del Ecuador
+Tipo: universidad
+Administración zonal: Belisario Quevedo
+Parroquia: Belisario Quevedo
+Dirección: Av. Universitaria y Av. América
+Referencia: Campus matriz de la Universidad Central del Ecuador, sector Miraflores
+Fuente coordenada: OpenStreetMap (ox.geocode("Universidad Central del Ecuador, Quito, Ecuador"))
+LATITUD: -0.200000
+LONGITUD: -78.508200
+
+---
+ID: FRE-024
+Nombre: Escuela Politécnica Nacional (EPN)
+Tipo: universidad
+Administración zonal: Eugenio Espejo
+Parroquia: Mariscal Sucre
+Dirección: Av. Ladrón de Guevara E11-253
+Referencia: Campus Politécnica Nacional, sector La Floresta
+Fuente coordenada: OpenStreetMap (ox.geocode("Escuela Politécnica Nacional, Quito, Ecuador"))
+LATITUD: -0.210200
+LONGITUD: -78.488900
